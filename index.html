@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar System Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root { --primary: #6e48aa; --space: #0a0a1a; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Poppins', sans-serif; background: var(--space); color: #fff; min-height:100vh; }
+    .stars { position:fixed; top:0; left:0; width:100%; height:100%; background:url('assets/planets/orbit-bg.jpg') center/cover; z-index:-2; animation:parallax 80s linear infinite; }
+    @keyframes parallax { 0% { background-position:0 0; } 100% { background-position:100% 100%; } }
+    .gradient-bg { position:fixed; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,#0f0c29,#302b63,#24243e); opacity:0.7; z-index:-1; }
+    header { text-align:center; padding:3rem 1rem; }
+    h1 { font-family:'Orbitron',sans-serif; font-size:3.5rem; background:linear-gradient(90deg,#9d50bb,#6e48aa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    nav { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin:2rem 0; }
+    .nav-btn { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); padding:.8rem 1.6rem; border-radius:50px; transition:all .3s; cursor:pointer; }
+    .nav-btn:hover { background:var(--primary); transform:translateY(-3px); box-shadow:0 10px 20px rgba(110,72,170,.4); }
+    .orbit-container { position:relative; width:650px; height:650px; margin:4rem auto; border-radius:50%; overflow:hidden; background:radial-gradient(circle,#1a1a2e,#0f0c29); box-shadow:0 0 80px rgba(110,72,170,.3); }
+    .sun { position:absolute; top:50%; left:50%; width:80px; height:80px; background:radial-gradient(circle,#ffdd00,#ff9500); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 60px #ff9500; z-index:5; }
+    .planet { position:absolute; top:50%; left:50%; border-radius:50%; transform-origin:center; animation:orbit linear infinite; }
+    @keyframes orbit { from { transform:rotate(0deg) translateX(var(--radius)) rotate(0deg); } to { transform:rotate(360deg) translateX(var(--radius)) rotate(-360deg); } }
+    .planet img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+    .label { position:absolute; top:-35px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.6); padding:6px 14px; border-radius:25px; font-size:0.95rem; }
+    .glass-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.2); border-radius:24px; padding:2.5rem; margin:3rem auto; max-width:900px; box-shadow:0 12px 40px rgba(0,0,0,.4); line-height:1.8; }
+    .planet-fact { margin:2rem 0; padding:1.5rem; background:rgba(255,255,255,0.05); border-radius:16px; }
+    footer { text-align:center; padding:2rem; opacity:0.8; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="gradient-bg"></div>
+
+  <header>
+    <h1>Solar System Explorer</h1>
+    <p>8 Planets • 1 Star • Infinite Wonder</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+    <button class="nav-btn" onclick="location.href='universe.html'">Universe</button>
+    <button class="nav-btn" onclick="location.href='oceans.html'">Oceans</button>
+    <button class="nav-btn" onclick="location.href='contact.html'">Contact</button>
+  </nav>
+
+  <div class="orbit-container">
+    <div class="sun"></div>
+    <div class="planet" style="--radius:80px; animation-duration:4s;"><img src="mercury.webp" alt="Mercury"><div class="label">Mercury</div></div>
+    <div class="planet" style="--radius:120px; animation-duration:10s;"><img src="venus.webp" alt="Venus"><div class="label">Venus</div></div>
+    <div class="planet" style="--radius:170px; animation-duration:16s;"><img src="earth.webp" alt="Earth"><div class="label">Earth</div></div>
+    <div class="planet" style="--radius:230px; animation-duration:30s;"><img src="mars.webp" alt="Mars"><div class="label">Mars</div></div>
+    <div class="planet" style="--radius:300px; animation-duration:84s;"><img src="uranus.webp" alt="Uranus"><div class="label">Uranus</div></div>
+  </div>
+
+  <div class="glass-card">
+    <h2>The Solar System</h2>
+    <p>Formed 4.6 billion years ago from a collapsing cloud of gas and dust. The Sun contains 99.8% of the system’s mass.</p>
+
+    <div class="planet-fact">
+      <h3>Mercury</h3>
+      <p>Closest to the Sun. A day lasts 59 Earth days, but a year is only 88 days. No atmosphere — temperatures swing from -173°C to 427°C.</p>
+    </div>
+    <div class="planet-fact">
+      <h3>Venus</h3>
+      <p>Hottest planet (462°C). Thick CO₂ atmosphere traps heat. Rotates backwards. One day = 243 Earth days.</p>
+    </div>
+    <div class="planet-fact">
+      <h3>Earth</h3>
+      <p>Only known planet with life. 71% water. Plate tectonics, magnetic field, and ozone layer protect life.</p>
+    </div>
+    <div class="planet-fact">
+      <h3>Mars</h3>
+      <p>Red planet. Largest volcano (Olympus Mons) and canyon (Valles Marineris). Evidence of ancient rivers and lakes.</p>
+    </div>
+    <div class="planet-fact">
+      <h3>Uranus</h3>
+      <p>Tilted 98° — rolls on its side. Faint rings. Coldest planet (-224°C). 27 known moons.</p>
+    </div>
+  </div>
+  <footer>© 2025 Solar System Explorer — NASA, ESA</footer>
+</body>
+</html>
